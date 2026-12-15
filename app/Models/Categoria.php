@@ -3,15 +3,19 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes; 
 
 class Categoria extends Model
 {
-        protected $fillable = [
+     use SoftDeletes; 
+
+    protected $fillable = [
         'nombre',
         'descripcion'
     ];
 
-    public function disenios(){
-        return $this-> hasMany(Disenio::class);
+    public function disenios()
+    {
+        return $this->hasMany(Disenio::class);
     }
 }

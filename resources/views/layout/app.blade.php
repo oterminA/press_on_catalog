@@ -21,15 +21,14 @@
 
     <header class="shadow-sm border-bottom sticky-top">
         <nav class="navbar navbar-expand-lg navbar-dark py-3">
-            <div class="container">
-
-                <a class="navbar-brand fw-bold"
-                    href="#">
-                    <span>{{ config('app.name') }}</span>
-                </a>
-
-
-            </div>
+            <ul class="nav">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">Vista publica</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('dashboard.admin')}}">Vista admin</a>
+                </li>
+            </ul>
         </nav>
     </header>
 
@@ -40,7 +39,7 @@
     <footer class="py-4 mt-5 text-white">
         <div class="container">
             <p class="small mb-0">
-                {{ config('app.name') }} Derechos reservados</i>
+                <i> Derechos reservados</i>
             </p>
         </div>
     </footer>
@@ -48,7 +47,7 @@
     {{-- bootstrap --}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-    {{-- <script src="{{ asset('js/librerias.js') }}"></script> --}}
+    <script src="{{ asset('js/app.js') }}"></script>
 
     @stack('scripts')
 </body>
