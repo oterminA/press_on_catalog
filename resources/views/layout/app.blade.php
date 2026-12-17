@@ -23,7 +23,7 @@
         <nav class="navbar navbar-expand-lg navbar-dark py-3">
             <ul class="nav">
                 <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="#">Vista publica</a>
+                    <a class="nav-link active" aria-current="page" href="{{route('publica.catalogo')}}">Vista publica</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{route('dashboard.admin')}}">Vista admin</a>
@@ -47,7 +47,7 @@
     {{-- bootstrap --}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script src="{{ asset('js/app.js') }}"></script>
+    <!-- <script src="{{ asset('js/app.js') }}"></script> -->
 
     @stack('scripts')
 </body>

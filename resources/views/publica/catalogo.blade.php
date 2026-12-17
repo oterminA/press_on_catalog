@@ -20,15 +20,26 @@
         <div class="container">
             <h3>Diseños</h3>
             <!-- acá tiene que haber un foreach que loopee sobre los diseños cargados en la bd -->
+                    @forelse ($disenios as $disenio)
+
             <div class="card" style="width: 18rem;">
                 <div class="card-body">
-                    <img src="#" class="card-img" alt="Imagen diseño">
-                    <h5 class="mt-2 mb-0">Nombre</h5>
-                    <p class="card-text fg-2">Descripcion</p>
-                    <p class=".fs-lg">$10.000</p>
-                    <span class="chip">Categoria</span>
+
+                    @if ($disenio->imagen)
+                    <img src="{{ asset($disenio->imagen) }}" alt="{{ $disenio->nombre }}" class="rounded" style="width: 55px; height: 55px; object-fit: cover;">
+                    @else
+                    <span class="text-muted small">Sin imagen</span>
+                    @endif
+                    <h5 class="mt-2 mb-0">{{ $disenio->nombre }}</h5>
+                    <p class="card-text fg-2">{{ $disenio->descripcion }}</p>
+                    <p class=".fs-lg">${{ $disenio->precioBase }}</p>
+                    <span class="chip">{{ $disenio->categoria }}</span>
+
+
                 </div>
             </div>
+                    @endforeach
+
         </div>
     </section>
 

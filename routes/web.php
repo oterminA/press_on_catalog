@@ -1,16 +1,15 @@
 <?php
 
-use App\Http\Controllers\Categoria;
-use App\Http\Controllers\Disenio;
+use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\DisenioController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('publica/catalogo');
-});
+Route::get('/', [DisenioController::class, 'catalogo'])->name('publica.catalogo');
 
-Route::get('/dashboard-admin', function () {
-    return view('privada/admin/dashboardAdmin');
-})->name('dashboard.admin');
+Route::get('/dashboard-admin', [DisenioController::class, 'index'])->name('dashboard.admin');
 
-Route::get('/agregar-categoria', [Categoria::class, 'create'])->name('create.categoria');
-Route::post('/guardar-categoria', [Categoria::class, 'store'])->name('store.categoria');
+Route::get('/agregar-categoria', [CategoriaController::class, 'create'])->name('create.categoria');
+Route::post('/guardar-categoria', [CategoriaController::class, 'store'])->name('store.categoria');
+
+Route::get('/agregar-diseño', [DisenioController::class, 'create'])->name('create.disenio');
+Route::post('/guardar-diseño', [DisenioController::class, 'store'])->name('store.disenio');
