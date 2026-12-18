@@ -16,32 +16,52 @@
         </div>
     </section>
 
-    <section>
-        <div class="container">
-            <h3>Diseños</h3>
-            <!-- acá tiene que haber un foreach que loopee sobre los diseños cargados en la bd -->
-                    @forelse ($disenios as $disenio)
+    <section class="py-4">
+    <div class="container">
+        <h3 class="mb-4">Diseños</h3>
 
-            <div class="card" style="width: 18rem;">
-                <div class="card-body">
+        <div class="row g-4">
+            @forelse ($disenios as $disenio)
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card h-100 shadow-sm border-0">
+                        @if ($disenio->imagen)
+                            <img src="{{ asset($disenio->imagen) }}" alt="{{ $disenio->nombre }}"
+                                class="card-img-top" style="height: 220px; object-fit: cover;">
+                        @else
+                            <div class="bg-light d-flex align-items-center justify-content-center" style="height: 220px;">
+                                <span class="text-muted small">Sin imagen</span>
+                            </div>
+                        @endif
 
-                    @if ($disenio->imagen)
-                    <img src="{{ asset($disenio->imagen) }}" alt="{{ $disenio->nombre }}" class="rounded" style="width: 55px; height: 55px; object-fit: cover;">
-                    @else
-                    <span class="text-muted small">Sin imagen</span>
-                    @endif
-                    <h5 class="mt-2 mb-0">{{ $disenio->nombre }}</h5>
-                    <p class="card-text fg-2">{{ $disenio->descripcion }}</p>
-                    <p class=".fs-lg">${{ $disenio->precioBase }}</p>
-                    <span class="chip">{{ $disenio->categoria }}</span>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title mb-1">{{ $disenio->nombre }}</h5>
+                            <p class="card-text text-muted small mb-2">{{ Str::limit($disenio->descripcion, 80) }}</p>
 
+                            <div class="mb-2">
+                                @foreach ($disenio->categorias as $categoria)
+                                    <span class="badge bg-light text-dark border">{{ $categoria->nombre }}</span>
+                                @endforeach
+                            </div>
 
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                <span class="fs-5 fw-bold">${{ number_format($disenio->precioBase, 2, ',', '.') }}</span>
+                                @if ($disenio->es_stock)
+                                    <span class="badge bg-success">En stock</span>
+                                @else
+                                    <span class="badge bg-primary">Personalizadas</span>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-                    @endforeach
-
+            @empty
+                <div class="col-12">
+                    <p class="text-muted text-center py-4">Todavía no hay diseños cargados en el catálogo.</p>
+                </div>
+            @endforelse
         </div>
-    </section>
+    </div>
+</section>
 
 </div>
 @endsection

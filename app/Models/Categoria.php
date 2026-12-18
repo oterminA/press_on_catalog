@@ -3,11 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes; 
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Categoria extends Model
 {
-     use SoftDeletes; 
+     use SoftDeletes;
 
     protected $fillable = [
         'nombre',
@@ -16,6 +16,6 @@ class Categoria extends Model
 
     public function disenios()
     {
-        return $this->hasMany(Disenio::class);
+        return $this->belongsToMany(Disenio::class); //una categoria pertenece a muchos diseños
     }
 }

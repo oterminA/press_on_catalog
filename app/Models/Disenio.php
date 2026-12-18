@@ -14,12 +14,19 @@ class Disenio extends Model
         'descripcion',
         'precioBase',
         'imagen',
-        'esStock',
+        'es_stock',
         'stock_disponible',
         'forma_id',
         'largo_id',
         'talle_id',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'es_stock' => 'boolean',
+        ];
+    }
 
     public function forma()
     {

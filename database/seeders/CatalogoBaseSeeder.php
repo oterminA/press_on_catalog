@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Categoria;
 use App\Models\Talle;
 use App\Models\Largo;
 use App\Models\Forma;
@@ -22,6 +23,10 @@ class CatalogoBaseSeeder extends Seeder
 
         foreach (['Almond', 'Coffin', 'Stiletto', 'Square', 'Oval'] as $forma) {
             Forma::firstOrCreate(['nombre' => $forma]);
+        }
+
+        foreach (['Ombré', 'Baby boomer', 'Cat eye', 'Puntos', 'Animal print', 'Glitter', 'Francesas', 'Mármol', 'Otra'] as $categoria) {
+            Categoria::firstOrCreate(['nombre' => $categoria]);
         }
     }
 }

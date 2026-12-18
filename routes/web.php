@@ -13,3 +13,8 @@ Route::post('/guardar-categoria', [CategoriaController::class, 'store'])->name('
 
 Route::get('/agregar-diseño', [DisenioController::class, 'create'])->name('create.disenio');
 Route::post('/guardar-diseño', [DisenioController::class, 'store'])->name('store.disenio');
+Route::get('/editar-diseño-{id}', [DisenioController::class, 'edit'])->name('edit.disenio');
+Route::put('/guardar-diseño-{id}', [DisenioController::class, 'update'])->name('update.disenio');
+Route::delete('/borrar-diseño-{id}', [DisenioController::class, 'delete'])->name('delete.disenio');
+Route::patch('/activar-diseño-{id}', [DisenioController::class, 'activate'])->name('activate.disenio');
+
