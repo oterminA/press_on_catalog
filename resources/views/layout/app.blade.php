@@ -21,14 +21,87 @@
 
     <header class="shadow-sm border-bottom sticky-top">
         <nav class="navbar navbar-expand-lg navbar-dark py-3">
-            <ul class="nav">
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="{{route('publica.catalogo')}}">Vista publica</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{route('dashboard.admin')}}">Vista admin</a>
-                </li>
-            </ul>
+            <div class="container">
+
+                <a class="navbar-brand fw-bold"
+                    href="{{ Auth::check() && Auth::user()->esAdmin() ? route('dashboard.admin') : url('/') }}">
+                    <span>{{ config('app.name') }}</span>
+                </a>
+
+                {{-- boton para menu en celular --}}
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+                    <ul class="navbar-nav ms-auto gap-lg-3 align-items-lg-center">
+
+                        @auth
+
+                            @if (Auth::user()->esAdmin())
+                                {{-- menu del administrador --}}
+                                <li class="nav-item">
+                                    <a class="nav-link {{ request()->routeIs('dashboard.admin') }}"
+                                        href="{{ route('dashboard.admin') }}">
+                                        Panel
+                                    </a>
+                                </li>
+
+
+                                <li class="nav-item">
+                                    <a class="nav-link {{ request()->routeIs('admin.edit') ? 'active' : 'text-white-50' }}"
+                                        href="#">
+                                        Mi cuenta
+                                    </a>
+                                </li>
+                            @else
+                                <li class="nav-item">
+                                    <a class="nav-link active" aria-current="page"
+                                        href="{{ route('publica.catalogo') }}">Vista publica</a>
+                                </li>
+                            @endif
+
+                            {{-- cerrar sesion --}}
+                            <li class="nav-item ms-lg-2">
+                                <form action="{{ route('logout') }}" method="POST" class="d-inline">
+
+                                    @csrf
+
+                                    <button type="submit" class="nav-link text-white bg-transparent border-0">
+                                        Salir
+                                    </button>
+                                </form>
+                            </li>
+                        @else
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('publica.catalogo') ? 'active' : 'text-white-50' }}"
+                                    href="{{ route('publica.catalogo') }}">
+                                    Inicio
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('login') ? 'active' : 'text-white-50' }}"
+                                    href="{{ route('login') }}">
+                                    Ingresar
+                                </a>
+                            </li>
+                            @if (Route::has('register'))
+                                <li class="nav-item">
+                                    <a class="nav-link {{ request()->routeIs('register') ? 'active' : 'text-white-50' }}"
+                                        href="{{ route('register') }}">
+                                        Registrarse
+                                    </a>
+                                </li>
+                            @endif
+                        @endauth
+
+                    </ul>
+                </div>
+            </div>
         </nav>
     </header>
 
