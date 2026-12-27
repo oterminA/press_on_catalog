@@ -10,7 +10,7 @@
             <div class="container">
                 <div class="row align-items-center g-4">
                     <div class="col-lg-5">
-                        <h1 class="display-5 fw-bold mb-3">Bienvenido ADMIN</h1>
+                        <h1 class="display-5 fw-bold mb-3">  <span>Hola, {{ Auth::user()->name }}!</span></h1>
                     </div>
                 </div>
             </div>

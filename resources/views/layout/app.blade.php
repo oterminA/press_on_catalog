@@ -17,14 +17,14 @@
     <title>{{ isset($title) ? $title . ' - ' . config('app.name') : config('app.name') }}</title>
 </head>
 
-<body class="bg-light">
+<body class="bg-light d-flex flex-column min-vh-100">
 
     <header class="shadow-sm border-bottom sticky-top">
         <nav class="navbar navbar-expand-lg navbar-dark py-3">
             <div class="container">
 
                 <a class="navbar-brand fw-bold"
-                    href="{{ Auth::check() && Auth::user()->esAdmin() ? route('dashboard.admin') : url('/') }}">
+                    href="{{ Auth::check() && Auth::user()->esAdmin() ? route('dashboard.admin') : route('publica.catalogo') }}">
                     <span>{{ config('app.name') }}</span>
                 </a>
 
@@ -32,51 +32,65 @@
                 <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">
-
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
-
                     <ul class="navbar-nav ms-auto gap-lg-3 align-items-lg-center">
 
                         @auth
-
                             @if (Auth::user()->esAdmin())
-                                {{-- menu del administrador --}}
+                                {{-- menu del admin --}}
                                 <li class="nav-item">
-                                    <a class="nav-link {{ request()->routeIs('dashboard.admin') }}"
+                                    <a class="nav-link {{ request()->routeIs('dashboard.admin') ? 'active' : 'text-white-50' }}"
                                         href="{{ route('dashboard.admin') }}">
                                         Panel
                                     </a>
                                 </li>
-
-
                                 <li class="nav-item">
-                                    <a class="nav-link {{ request()->routeIs('admin.edit') ? 'active' : 'text-white-50' }}"
-                                        href="#">
+                                    <a class="nav-link text-white-50" href="{{ route('profile.edit') }}">
                                         Mi cuenta
                                     </a>
                                 </li>
                             @else
+                                {{-- menu del cliente --}}
                                 <li class="nav-item">
-                                    <a class="nav-link active" aria-current="page"
-                                        href="{{ route('publica.catalogo') }}">Vista publica</a>
+                                    <a class="nav-link {{ request()->routeIs('panel.cliente') ? 'active' : 'text-white-50' }}"
+                                        href="{{ route('panel.cliente') }}">
+                                        Home
+                                    </a>
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle text-white-50" href="#" role="button"
+                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                        Mi cuenta
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li>
+                                            <a class="dropdown-item" href="{{ route('show.medidas') }}">
+                                                Mis medidas
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                                                Mis datos
+                                            </a>
+                                        </li>
+                                    </ul>
                                 </li>
                             @endif
 
-                            {{-- cerrar sesion --}}
+                            {{-- cerrar sesion (para ambos roles) --}}
                             <li class="nav-item ms-lg-2">
                                 <form action="{{ route('logout') }}" method="POST" class="d-inline">
-
                                     @csrf
-
                                     <button type="submit" class="nav-link text-white bg-transparent border-0">
                                         Salir
                                     </button>
                                 </form>
                             </li>
                         @else
+                            {{-- vista publica --}}
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('publica.catalogo') ? 'active' : 'text-white-50' }}"
                                     href="{{ route('publica.catalogo') }}">

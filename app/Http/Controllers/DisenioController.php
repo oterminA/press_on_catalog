@@ -13,6 +13,9 @@ use Illuminate\Http\Request;
 
 class DisenioController extends Controller
 {
+    /**
+     * función que ve el admin
+     */
     public function index()
     {
         $disenios = Disenio::withTrashed()
@@ -22,11 +25,22 @@ class DisenioController extends Controller
         return view('privada.admin.dashboardAdmin', compact('disenios'));
     }
 
+    /**
+     * función que ve el usuario no autenticado
+     */
     public function catalogo()
     {
         $disenios = Disenio::with(['largo', 'forma', 'talle', 'categorias'])->get();
 
         return view('publica.catalogo', compact('disenios'));
+    }
+
+    /**
+     * función que ve el usuario no autenticado
+     */
+    public function panel()
+    {
+        return view('privada.cliente.panelCliente');
     }
 
 
